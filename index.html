@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agenasu minecraft風texture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --win-bg: #c0c0c0;
+      --win-light: #ffffff;
+      --win-dark: #808080;
+      --win-darker: #000000;
+      --win-navy: #000080;
+      --win-teal: #008080;
+      --dl-green: #1e8e3e;
+      --dl-green-hover: #25a249;
+      --dl-green-dark: #125c26;
+      --retro-font: "DotGothic16", "MS UI Gothic", monospace;
+      --pixel-num-font: "Press Start 2P", "DotGothic16", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--win-teal);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 4px 4px;
+      font-family: var(--retro-font);
+      color: var(--win-darker);
+      padding: 16px 16px 48px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      -webkit-font-smoothing: none;
+    }
+
+    .desktop-container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Windows 95 枠線 */
+    .win95-window {
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      box-shadow:
+        inset 1px 1px 0 var(--win-bg),
+        inset -1px -1px 0 var(--win-dark),
+        3px 3px 0 rgba(0, 0, 0, 0.35);
+      padding: 3px;
+    }
+
+    .win95-inset {
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+    }
+
+    .win95-titlebar {
+      background: linear-gradient(90deg, var(--win-navy), #1084d0);
+      color: var(--win-light);
+      padding: 3px 6px;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .win95-title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .win95-icon-box {
+      width: 14px;
+      height: 14px;
+      background: #4caf50;
+      border: 1px solid var(--win-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .win95-win-buttons {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .win95-win-btn {
+      width: 16px;
+      height: 14px;
+      background: var(--win-bg);
+      color: var(--win-darker);
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-darker);
+      border-bottom: 1px solid var(--win-darker);
+      font-family: var(--retro-font);
+      font-size: 10px;
+      font-weight: bold;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: default;
+    }
+
+    .win95-body {
+      padding: 14px;
+    }
+
+    h1.main-heading {
+      margin: 0 0 10px 0;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .info-box {
+      background: var(--win-light);
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .download-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 4px 0;
+    }
+
+    /* 緑色のダウンロードボタン */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--dl-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--retro-font);
+      font-size: 17px;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-top: 3px solid #7be096;
+      border-left: 3px solid #7be096;
+      border-right: 3px solid var(--dl-green-dark);
+      border-bottom: 3px solid var(--dl-green-dark);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dl-btn:hover {
+      background: var(--dl-green-hover);
+    }
+
+    .dl-btn:active {
+      border-top: 3px solid var(--dl-green-dark);
+      border-left: 3px solid var(--dl-green-dark);
+      border-right: 3px solid #7be096;
+      border-bottom: 3px solid #7be096;
+      transform: translate(1px, 1px);
+    }
+
+    .dl-sub {
+      font-size: 12px;
+      color: #333;
+    }
+
+    /* ブロック崩しセクション */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hud-cell {
+      background: #000000;
+      color: #00ff66;
+      padding: 5px 10px;
+      min-width: 112px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-label {
+      font-family: var(--pixel-num-font);
+      font-size: 10px;
+      color: #c0c0c0;
+    }
+
+    .hud-val {
+      font-family: var(--pixel-num-font);
+      font-size: 12px;
+      color: #00ff66;
+    }
+
+    .hud-val.lives {
+      color: #ff5555;
+    }
+
+    .win95-btn {
+      background: var(--win-bg);
+      color: var(--win-darker);
+      font-family: var(--retro-font);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      cursor: pointer;
+    }
+
+    .win95-btn:active,
+    .win95-btn.active {
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      background: #b0b0b0;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #000000;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 600 / 380;
+      image-rendering: pixelated;
+    }
+
+    .game-help {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #222;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Win95 タスクバー */
+    .taskbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28px;
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+      font-size: 12px;
+      z-index: 100;
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: bold;
+      padding: 2px 8px;
+      background: var(--win-bg);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-darker);
+      border-bottom: 2px solid var(--win-darker);
+      cursor: default;
+    }
+
+    .clock-tray {
+      background: var(--win-bg);
+      border-top: 1px solid var(--win-dark);
+      border-left: 1px solid var(--win-dark);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      padding: 2px 8px;
+      font-family: var(--pixel-num-font);
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-container">
+    <!-- メインウィンドウ：テクスチャダウンロード -->
+    <section class="win95-window" aria-label="テクスチャ配布ウィンドウ">
+      <div class="win95-titlebar">
+        <div class="win95-title-left">
+          <span class="win95-icon-box">■</span>
+          <span>agenasu minecraft風texture - Setup.exe</span>
+        </div>
+        <div class="win95-win-buttons" aria-hidden="true">
+          <span class="win95-win-btn">_</span>
+          <span class="win95-win-btn">□</span>
+          <span class="win95-win-btn">×</span>
+        </div>
+      </div>
+
+      <div class="win95-body">
+        <h1 class="main-heading">agenasu minecraft風texture</h1>
+        <div class="info-box win95-inset">
+          Minecraft風のレトロ＆ドットテイストを楽しめるテクスチャパック配布ページです。<br />
+          下の緑色ボタンからダウンロードページへ移動できます。待ち時間に下のブロック崩しもどうぞ！
+        </div>
+
+        <div class="download-area">
+          <a
+            class="dl-btn"
+            href="https://x.gd/cz67Y"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>▼ ダウンロード</span>
+          </a>
+          <span class="dl-sub">リンク先: https://x.gd/cz67Y</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- サブウィンドウ：ブロック崩し -->
+    <section class="win95-window" aria-label="ブロック崩しゲーム">
+      <div class="win95-titlebar">
+        <div class="win95-title-left">
+          <span class="win95-icon-box" style="background:#d93025;">●</span>
+          <span>BREAKOUT95.EXE</span>
+        </div>
+        <div class="win95-win-buttons" aria-hidden="true">
+          <span class="win95-win-btn">_</span>
+          <span class="win95-win-btn">□</span>
+          <span class="win95-win-btn">×</span>
+        </div>
+      </div>
+
+      <div class="win95-body">
+        <div class="game-hud">
+          <div class="hud-group">
+            <div class="hud-cell win95-inset">
+              <span class="hud-label">SCORE</span>
+              <span class="hud-val" id="score">000000</span>
+            </div>
+            <div class="hud-cell win95-inset">
+              <span class="hud-label">LIVES</span>
+              <span class="hud-val lives" id="lives">3</span>
+            </div>
+          </div>
+          <div class="hud-group">
+            <button id="startBtn" class="win95-btn" type="button">スタート</button>
+            <button id="pauseBtn" class="win95-btn" type="button">PAUSE</button>
+            <button id="resetBtn" class="win95-btn" type="button">リセット</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap win95-inset">
+          <canvas id="gameCanvas" width="600" height="380"></canvas>
+        </div>
+
+        <div class="game-help">
+          <span>操作: マウス / タッチ / ← → / Pキー(PAUSE) / Space(開始)</span>
+          <span id="statusText">待機中</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Windows 95 風タスクバー -->
+  <div class="taskbar" aria-hidden="true">
+    <div class="start-btn">
+      <span style="color:#1e8e3e;">■</span>
+      <span>Start</span>
+    </div>
+    <div class="clock-tray" id="winClock">00:00</div>
+  </div>
+
+  <script>
+    (() => {
+      // タスクバー時計（現在時刻を表示）
+      const clockEl = document.getElementById("winClock");
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        clockEl.textContent = `${hh}:${mm}`;
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // ブロック崩しロジック
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = document.getElementById("score");
+      const livesEl = document.getElementById("lives");
+      const statusEl = document.getElementById("statusText");
+      const startBtn = document.getElementById("startBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const brickRowCount = 5;
+      const brickColumnCount = 10;
+      const brickWidth = 48;
+      const brickHeight = 16;
+      const brickPadding = 6;
+      const brickOffsetTop = 36;
+      const totalBricksW = brickColumnCount * brickWidth + (brickColumnCount - 1) * brickPadding;
+      const brickOffsetLeft = Math.floor((W - totalBricksW) / 2);
+
+      const rowColors = ["#ff0000", "#ffff00", "#00ff00", "#00ffff", "#ff00ff"];
+
+      const paddle = {
+        w: 84,
+        h: 12,
+        x: (W - 84) / 2,
+        y: H - 26,
+        speed: 7
+      };
+
+      const ball = {
+        x: W / 2,
+        y: paddle.y - 8,
+        r: 6,
+        dx: 3.6,
+        dy: -3.6
+      };
+
+      let bricks = [];
+      let score = 0;
+      let lives = 3;
+      let running = false;
+      let paused = false;
+      let gameOver = false;
+      let won = false;
+      let rightPressed = false;
+      let leftPressed = false;
+
+      function formatScore(val) {
+        return String(val).padStart(6, "0");
+      }
+
+      function syncHud() {
+        scoreEl.textContent = formatScore(score);
+        livesEl.textContent = String(lives);
+        pauseBtn.classList.toggle("active", paused);
+      }
+
+      function createBricks() {
+        bricks = [];
+        for (let c = 0; c < brickColumnCount; c++) {
+          bricks[c] = [];
+          for (let r = 0; r < brickRowCount; r++) {
+            bricks[c][r] = {
+              x: brickOffsetLeft + c * (brickWidth + brickPadding),
+              y: brickOffsetTop + r * (brickHeight + brickPadding),
+              status: 1,
+              color: rowColors[r % rowColors.length]
+            };
+          }
+        }
+      }
+
+      function resetBallAndPaddle() {
+        paddle.x = (W - paddle.w) / 2;
+        ball.x = W / 2;
+        ball.y = paddle.y - ball.r - 1;
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        ball.dx = 3.6 * dir;
+        ball.dy = -3.6;
+      }
+
+      function resetGame() {
+        score = 0;
+        lives = 3;
+        running = false;
+        paused = false;
+        gameOver = false;
+        won = false;
+        statusEl.textContent = "待機中";
+        syncHud();
+        createBricks();
+        resetBallAndPaddle();
+        draw();
+      }
+
+      function startOrResume() {
+        if (gameOver || won) {
+          resetGame();
+          running = true;
+          paused = false;
+          statusEl.textContent = "プレイ中";
+          syncHud();
+          return;
+        }
+        running = true;
+        paused = false;
+        statusEl.textContent = "プレイ中";
+        syncHud();
+      }
+
+      function togglePause() {
+        if (gameOver || won) return;
+        if (!running && !paused) return;
+        paused = !paused;
+        running = !paused;
+        statusEl.textContent = paused ? "PAUSE中" : "プレイ中";
+        syncHud();
+      }
+
+      function drawBricks() {
+        for (let c = 0; c < brickColumnCount; c++) {
+          for (let r = 0; r < brickRowCount; r++) {
+            const b = bricks[c][r];
+            if (b.status === 1) {
+              ctx.fillStyle = b.color;
+              ctx.fillRect(b.x, b.y, brickWidth, brickHeight);
+              ctx.fillStyle = "rgba(255,255,255,0.55)";
+              ctx.fillRect(b.x, b.y, brickWidth, 2);
+              ctx.fillRect(b.x, b.y, 2, brickHeight);
+              ctx.fillStyle = "rgba(0,0,0,0.45)";
+              ctx.fillRect(b.x, b.y + brickHeight - 2, brickWidth, 2);
+              ctx.fillRect(b.x + brickWidth - 2, b.y, 2, brickHeight);
+            }
+          }
+        }
+      }
+
+      function drawPaddle() {
+        ctx.fillStyle = "#c0c0c0";
+        ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(paddle.x, paddle.y, paddle.w, 2);
+        ctx.fillRect(paddle.x, paddle.y, 2, paddle.h);
+        ctx.fillStyle = "#404040";
+        ctx.fillRect(paddle.x, paddle.y + paddle.h - 2, paddle.w, 2);
+        ctx.fillRect(paddle.x + paddle.w - 2, paddle.y, 2, paddle.h);
+      }
+
+      function drawBall() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(
+          Math.round(ball.x - ball.r),
+          Math.round(ball.y - ball.r),
+          ball.r * 2,
+          ball.r * 2
+        );
+      }
+
+      function drawOverlay(title, sub, extraScoreLine) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+        ctx.fillRect(0, 0, W, H);
+
+        const boxW = 360;
+        const boxH = extraScoreLine ? 132 : 108;
+        const bx = (W - boxW) / 2;
+        const by = (H - boxH) / 2;
+
+        ctx.fillStyle = "#c0c0c0";
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(bx, by, boxW, 2);
+        ctx.fillRect(bx, by, 2, boxH);
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(bx, by + boxH - 2, boxW, 2);
+        ctx.fillRect(bx + boxW - 2, by, 2, boxH);
+
+        ctx.fillStyle = gameOver ? "#800000" : "#000080";
+        ctx.fillRect(bx + 3, by + 3, boxW - 6, 20);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 12px 'DotGothic16', monospace";
+        ctx.fillText("BREAKOUT95.EXE", bx + 9, by + 17);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = gameOver ? "#b00000" : "#000000";
+        ctx.font = "bold 18px 'Press Start 2P', 'DotGothic16', monospace";
+        ctx.fillText(title, W / 2, by + 54);
+
+        if (extraScoreLine) {
+          ctx.fillStyle = "#000000";
+          ctx.font = "bold 13px 'Press Start 2P', 'DotGothic16', monospace";
+          ctx.fillText(extraScoreLine, W / 2, by + 82);
+        }
+
+        ctx.fillStyle = "#222222";
+        ctx.font = "13px 'DotGothic16', monospace";
+        ctx.fillText(sub, W / 2, by + (extraScoreLine ? 108 : 84));
+        ctx.textAlign = "left";
+      }
+
+      function draw() {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, W, H);
+
+        drawBricks();
+        drawPaddle();
+        drawBall();
+
+        if (paused) {
+          drawOverlay("PAUSE", "PAUSEボタン または Pキー で再開", null);
+        } else if (gameOver) {
+          drawOverlay(
+            "GAME OVER",
+            "クリック / スタート / Space で再挑戦",
+            `SCORE: ${formatScore(score)}`
+          );
+        } else if (won) {
+          drawOverlay(
+            "STAGE CLEAR!",
+            "クリック / スタート / Space でもう一度",
+            `SCORE: ${formatScore(score)}`
+          );
+        } else if (!running) {
+          drawOverlay("READY!", "スタートボタン または Space で開始", null);
+        }
+      }
+
+      function collisionDetection() {
+        let remaining = 0;
+        for (let c = 0; c < brickColumnCount; c++) {
+          for (let r = 0; r < brickRowCount; r++) {
+            const b = bricks[c][r];
+            if (b.status === 1) {
+              remaining++;
+              if (
+                ball.x + ball.r > b.x &&
+                ball.x - ball.r < b.x + brickWidth &&
+                ball.y + ball.r > b.y &&
+                ball.y - ball.r < b.y + brickHeight
+              ) {
+                ball.dy = -ball.dy;
+                b.status = 0;
+                remaining--;
+                score += 100;
+                syncHud();
+              }
+            }
+          }
+        }
+
+        if (remaining === 0) {
+          won = true;
+          running = false;
+          paused = false;
+          statusEl.textContent = "クリア！";
+          syncHud();
+        }
+      }
+
+      function update() {
+        if (!paused) {
+          if (rightPressed) {
+            paddle.x = Math.min(W - paddle.w, paddle.x + paddle.speed);
+          } else if (leftPressed) {
+            paddle.x = Math.max(0, paddle.x - paddle.speed);
+          }
+        }
+
+        if (!running || paused) {
+          draw();
+          requestAnimationFrame(update);
+          return;
+        }
+
+        ball.x += ball.dx;
+        ball.y += ball.dy;
+
+        // 左右壁
+        if (ball.x - ball.r < 0) {
+          ball.x = ball.r;
+          ball.dx = Math.abs(ball.dx);
+        } else if (ball.x + ball.r > W) {
+          ball.x = W - ball.r;
+          ball.dx = -Math.abs(ball.dx);
+        }
+
+        // 上壁
+        if (ball.y - ball.r < 0) {
+          ball.y = ball.r;
+          ball.dy = Math.abs(ball.dy);
+        }
+
+        // パドル反射
+        if (
+          ball.dy > 0 &&
+          ball.y + ball.r >= paddle.y &&
+          ball.y - ball.r <= paddle.y + paddle.h &&
+          ball.x + ball.r >= paddle.x &&
+          ball.x - ball.r <= paddle.x + paddle.w
+        ) {
+          const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+          const clamped = Math.max(-1, Math.min(1, hitPos));
+          const speed = Math.min(7.2, Math.hypot(ball.dx, ball.dy) * 1.02);
+          const angle = clamped * (Math.PI / 3);
+          ball.dx = speed * Math.sin(angle);
+          ball.dy = -speed * Math.cos(angle);
+          ball.y = paddle.y - ball.r - 0.5;
+        }
+
+        // 落下判定
+        if (ball.y - ball.r > H) {
+          lives--;
+          if (lives <= 0) {
+            lives = 0;
+            gameOver = true;
+            running = false;
+            paused = false;
+            statusEl.textContent = "GAME OVER";
+          } else {
+            running = false;
+            paused = false;
+            statusEl.textContent = "ミス！スタートで再開";
+            resetBallAndPaddle();
+          }
+          syncHud();
+        }
+
+        collisionDetection();
+        draw();
+        requestAnimationFrame(update);
+      }
+
+      // 入力イベント
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Right" || e.key === "ArrowRight") {
+          rightPressed = true;
+        } else if (e.key === "Left" || e.key === "ArrowLeft") {
+          leftPressed = true;
+        } else if (e.key === "p" || e.key === "P") {
+          togglePause();
+        } else if (e.code === "Space") {
+          e.preventDefault();
+          if (paused) {
+            togglePause();
+          } else if (!running) {
+            startOrResume();
+          }
+        }
+      });
+
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "Right" || e.key === "ArrowRight") {
+          rightPressed = false;
+        } else if (e.key === "Left" || e.key === "ArrowLeft") {
+          leftPressed = false;
+        }
+      });
+
+      function movePaddleByClientX(clientX) {
+        if (paused) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = W / rect.width;
+        const relX = (clientX - rect.left) * scaleX;
+        paddle.x = Math.max(0, Math.min(W - paddle.w, relX - paddle.w / 2));
+      }
+
+      canvas.addEventListener("mousemove", (e) => {
+        movePaddleByClientX(e.clientX);
+      });
+
+      canvas.addEventListener(
+        "touchmove",
+        (e) => {
+          if (e.touches.length > 0) {
+            e.preventDefault();
+            movePaddleByClientX(e.touches[0].clientX);
+          }
+        },
+        { passive: false }
+      );
+
+      canvas.addEventListener("click", () => {
+        if (paused) return;
+        if (!running) startOrResume();
+      });
+
+      startBtn.addEventListener("click", startOrResume);
+      pauseBtn.addEventListener("click", togglePause);
+      resetBtn.addEventListener("click", resetGame);
+
+      syncHud();
+      createBricks();
+      resetBallAndPaddle();
+      draw();
+      requestAnimationFrame(update);
+    })();
+  </script>
+</body>
+</html>
