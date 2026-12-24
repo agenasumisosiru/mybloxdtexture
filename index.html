@@ -337,16 +337,75 @@
       font-family: var(--pixel-num-font);
       font-size: 10px;
     }
+
+    .language-window {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 200;
+      width: 188px;
+    }
+
+    .language-window .win95-titlebar {
+      height: 22px;
+      padding: 3px 5px;
+    }
+
+    .language-window .win95-body {
+      padding: 8px;
+    }
+
+    .language-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .language-btn {
+      min-height: 28px;
+    }
+
+    .language-btn.active {
+      background: #b0b0b0;
+      border-top: 2px solid var(--win-darker);
+      border-left: 2px solid var(--win-darker);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+    }
+
+    @media (max-width: 900px) {
+      .language-window {
+        position: absolute;
+      }
+    }
   </style>
 </head>
 <body>
+  <section class="language-window win95-window" aria-label="Language selector" data-i18n-aria="languageSelectorAria">
+    <div class="win95-titlebar">
+      <div class="win95-title-left">
+        <span class="win95-icon-box" style="background:#1084d0;">A</span>
+        <span data-i18n="languageWindowTitle">Language</span>
+      </div>
+      <div class="win95-win-buttons" aria-hidden="true">
+        <span class="win95-win-btn">_</span>
+      </div>
+    </div>
+    <div class="win95-body">
+      <div class="language-options" role="group" aria-label="Language" data-i18n-aria="languageOptionsAria">
+        <button class="win95-btn language-btn" id="langJa" type="button" lang="ja" aria-pressed="true">日本語</button>
+        <button class="win95-btn language-btn" id="langEn" type="button" lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </section>
+
   <div class="desktop-container">
     <!-- メインウィンドウ：テクスチャダウンロード -->
-    <section class="win95-window" aria-label="テクスチャ配布ウィンドウ">
+    <section class="win95-window" aria-label="テクスチャ配布ウィンドウ" data-i18n-aria="textureWindowAria">
       <div class="win95-titlebar">
         <div class="win95-title-left">
           <span class="win95-icon-box">■</span>
-          <span>agenasu minecraft風texture - Setup.exe</span>
+          <span data-i18n="setupTitle">agenasu minecraft風texture - Setup.exe</span>
         </div>
         <div class="win95-win-buttons" aria-hidden="true">
           <span class="win95-win-btn">_</span>
@@ -356,13 +415,13 @@
       </div>
 
       <div class="win95-body">
-        <h1 class="main-heading">agenasu minecraft風texture</h1>
+        <h1 class="main-heading" data-i18n="mainHeading">agenasu minecraft風texture</h1>
         <div class="info-box win95-inset">
-          Minecraft風を楽しめるテクスチャパックの配布ページです。<br />
-          下の緑色ボタンからZIPファイルをダウンロードできます。よかったら下のブロック崩しもどうぞ！
-          クレジットはhttps://github.com/agenasumisosiru/mybloxdtexture/blob/main/credit.txt
-          <nobr><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td><a href="https://ctr.stylemap.co.jp/"><img src="https://www.f-counter.net/ani1/68/1798052514/" alt="無料アクセスカウンター" border="0" style="margin:0px; padding:0px; border:0px; vertical-align:bottom"></a></td>
-<td><a href="https://ctr.stylemap.co.jp/"><img src="https://www.f-counter.net/ani2/68/1798052514/" alt="無料アクセスカウンター" border="0" style="margin:0px; padding:0px; border:0px; vertical-align:bottom"></a></td></tr></tbody></table></nobr>
+          <span data-i18n="description">Minecraft風を楽しめるテクスチャパックの配布ページです。</span><br />
+          <span data-i18n="downloadDescription">下の緑色ボタンからZIPファイルをダウンロードできます。よかったら下のブロック崩しもどうぞ！</span>
+          <span data-i18n="creditPrefix">クレジット:</span> <a href="https://github.com/agenasumisosiru/mybloxdtexture/blob/main/credit.txt">GitHub</a>
+          <nobr><table border="0" cellspacing="0" cellpadding="0"><tbody><tr><td><a href="https://ctr.stylemap.co.jp/"><img src="https://www.f-counter.net/ani1/68/1798052514/" alt="無料アクセスカウンター" data-i18n-alt="counterAlt" border="0" style="margin:0px; padding:0px; border:0px; vertical-align:bottom"></a></td>
+<td><a href="https://ctr.stylemap.co.jp/"><img src="https://www.f-counter.net/ani2/68/1798052514/" alt="無料アクセスカウンター" data-i18n-alt="counterAlt" border="0" style="margin:0px; padding:0px; border:0px; vertical-align:bottom"></a></td></tr></tbody></table></nobr>
         </div>
 
         <div class="download-area">
@@ -371,15 +430,15 @@
             href="https://github.com/agenasumisosiru/mybloxdtexture/raw/refs/heads/main/agenasu%E3%81%AB%E6%94%B9%E9%80%A0%E3%81%95%E3%82%8C%E3%81%9FNightKING%E3%81%AE%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%A9%E3%83%86%E3%82%AF%E3%82%B9%E3%83%81%E3%83%A3.zip"
             download
           >
-            <span>▼ ダウンロード</span>
+            <span data-i18n="download">▼ ダウンロード</span>
           </a>
-          <span class="dl-sub">ファイル: agenasuのマイクラテクスチャ.zip</span>
+          <span class="dl-sub" data-i18n="fileName">ファイル: agenasuのマイクラテクスチャ.zip</span>
         </div>
       </div>
     </section>
 
     <!-- サブウィンドウ：ブロック崩し -->
-    <section class="win95-window" aria-label="ブロック崩しゲーム">
+    <section class="win95-window" aria-label="ブロック崩しゲーム" data-i18n-aria="gameWindowAria">
       <div class="win95-titlebar">
         <div class="win95-title-left">
           <span class="win95-icon-box" style="background:#d93025;">●</span>
@@ -405,19 +464,19 @@
             </div>
           </div>
           <div class="hud-group">
-            <button id="startBtn" class="win95-btn" type="button">スタート</button>
-            <button id="pauseBtn" class="win95-btn" type="button">PAUSE</button>
-            <button id="resetBtn" class="win95-btn" type="button">リセット</button>
+            <button id="startBtn" class="win95-btn" type="button" data-i18n="start">スタート</button>
+            <button id="pauseBtn" class="win95-btn" type="button" data-i18n="pause">PAUSE</button>
+            <button id="resetBtn" class="win95-btn" type="button" data-i18n="reset">リセット</button>
           </div>
         </div>
 
         <div class="canvas-wrap win95-inset">
-          <canvas id="gameCanvas" width="600" height="380"></canvas>
+          <canvas id="gameCanvas" width="600" height="380" role="img" data-i18n="canvasFallback" data-i18n-aria="canvasAria">ブロック崩しゲーム</canvas>
         </div>
 
         <div class="game-help">
-          <span>操作: マウス / タッチ / ← → / Pキー(PAUSE) / Space(開始)</span>
-          <span id="statusText">待機中</span>
+          <span data-i18n="gameHelp">操作: マウス / タッチ / ← → / Pキー(PAUSE) / Space(開始)</span>
+          <span id="statusText" data-i18n="idle">待機中</span>
         </div>
       </div>
     </section>
@@ -427,13 +486,136 @@
   <div class="taskbar" aria-hidden="true">
     <div class="start-btn">
       <span style="color:#1e8e3e;">■</span>
-      <span>Start</span>
+      <span data-i18n="startMenu">Start</span>
     </div>
     <div class="clock-tray" id="winClock">00:00</div>
   </div>
 
   <script>
     (() => {
+      const translations = {
+        ja: {
+          languageWindowTitle: "言語",
+          languageSelectorAria: "言語セレクター",
+          languageOptionsAria: "言語",
+          canvasAria: "ブロック崩しゲーム画面",
+          canvasFallback: "ブロック崩しゲーム",
+          textureWindowAria: "テクスチャ配布ウィンドウ",
+          setupTitle: "agenasu minecraft風texture - Setup.exe",
+          mainHeading: "agenasu minecraft風texture",
+          description: "Minecraft風を楽しめるテクスチャパックの配布ページです。",
+          downloadDescription: "下の緑色ボタンからZIPファイルをダウンロードできます。よかったら下のブロック崩しもどうぞ！",
+          creditPrefix: "クレジット:",
+          counterAlt: "無料アクセスカウンター",
+          download: "▼ ダウンロード",
+          fileName: "ファイル: agenasuのマイクラテクスチャ.zip",
+          gameWindowAria: "ブロック崩しゲーム",
+          start: "スタート",
+          pause: "PAUSE",
+          reset: "リセット",
+          gameHelp: "操作: マウス / タッチ / ← → / Pキー(PAUSE) / Space(開始)",
+          idle: "待機中",
+          playing: "プレイ中",
+          paused: "PAUSE中",
+          pausedOverlay: "PAUSEボタン または Pキー で再開",
+          cleared: "クリア！",
+          gameOverStatus: "GAME OVER",
+          missed: "ミス！スタートで再開",
+          startMenu: "スタート",
+          canvasPause: "一時停止",
+          canvasGameOver: "ゲームオーバー",
+          canvasStageClear: "ステージクリア！",
+          canvasReady: "準備完了！",
+          canvasScore: "スコア:",
+          ready: "スタートボタン または Space で開始",
+          gameOverOverlay: "クリック / スタート / Space で再挑戦",
+          clearOverlay: "クリック / スタート / Space でもう一度",
+          pageTitle: "agenasu minecraft風textureバージョン1.1"
+        },
+        en: {
+          languageWindowTitle: "Language",
+          languageSelectorAria: "Language selector",
+          languageOptionsAria: "Language",
+          canvasAria: "Breakout game screen",
+          canvasFallback: "Breakout game",
+          textureWindowAria: "Texture download window",
+          setupTitle: "agenasu Minecraft-style texture - Setup.exe",
+          mainHeading: "agenasu Minecraft-style texture",
+          description: "This page distributes a Minecraft-style texture pack.",
+          downloadDescription: "Download the ZIP file using the green button below. You can also try the Breakout game below!",
+          creditPrefix: "Credits:",
+          counterAlt: "Free visitor counter",
+          download: "▼ Download",
+          fileName: "File: agenasu_minecraft_texture.zip",
+          gameWindowAria: "Breakout game",
+          start: "START",
+          pause: "PAUSE",
+          reset: "RESET",
+          gameHelp: "Controls: Mouse / Touch / ← → / P key (PAUSE) / Space (Start)",
+          idle: "Waiting",
+          playing: "Playing",
+          paused: "PAUSED",
+          pausedOverlay: "Press PAUSE or P to resume",
+          cleared: "CLEARED!",
+          gameOverStatus: "GAME OVER",
+          missed: "Miss! Press START to continue",
+          startMenu: "Start",
+          canvasPause: "PAUSE",
+          canvasGameOver: "GAME OVER",
+          canvasStageClear: "STAGE CLEAR!",
+          canvasReady: "READY!",
+          canvasScore: "SCORE:",
+          ready: "Press START or Space to begin",
+          gameOverOverlay: "Click / START / Space to retry",
+          clearOverlay: "Click / START / Space to play again",
+          pageTitle: "agenasu Minecraft-style texture version 1.1"
+        }
+      };
+
+      let currentLanguage = "ja";
+      try {
+        currentLanguage = localStorage.getItem("language") === "en" ? "en" : "ja";
+      } catch (_) {
+        currentLanguage = "ja";
+      }
+
+      function setLanguage(language) {
+        currentLanguage = translations[language] ? language : "ja";
+        const dictionary = translations[currentLanguage];
+        document.documentElement.lang = currentLanguage;
+        document.title = dictionary.pageTitle;
+        try {
+          localStorage.setItem("language", currentLanguage);
+        } catch (_) {
+          // Keep the current in-page language when browser storage is blocked.
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (dictionary[key] !== undefined) element.textContent = dictionary[key];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+          const key = element.dataset.i18nAria;
+          if (dictionary[key] !== undefined) element.setAttribute("aria-label", dictionary[key]);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+          const key = element.dataset.i18nAlt;
+          if (dictionary[key] !== undefined) element.setAttribute("alt", dictionary[key]);
+        });
+
+        const jaButton = document.getElementById("langJa");
+        const enButton = document.getElementById("langEn");
+        jaButton.classList.toggle("active", currentLanguage === "ja");
+        enButton.classList.toggle("active", currentLanguage === "en");
+        jaButton.setAttribute("aria-pressed", String(currentLanguage === "ja"));
+        enButton.setAttribute("aria-pressed", String(currentLanguage === "en"));
+
+        if (typeof syncGameLanguage === "function") syncGameLanguage();
+      }
+
+      document.getElementById("langJa").addEventListener("click", () => setLanguage("ja"));
+      document.getElementById("langEn").addEventListener("click", () => setLanguage("en"));
+
       // タスクバー時計（現在時刻を表示）
       const clockEl = document.getElementById("winClock");
       function updateClock() {
@@ -495,6 +677,22 @@
       let rightPressed = false;
       let leftPressed = false;
 
+      function languageText(key) {
+        return translations[currentLanguage][key];
+      }
+
+      function syncGameLanguage() {
+        if (typeof statusEl === "undefined") return;
+        if (paused) statusEl.textContent = languageText("paused");
+        else if (gameOver) statusEl.textContent = languageText("gameOverStatus");
+        else if (won) statusEl.textContent = languageText("cleared");
+        else if (running) statusEl.textContent = languageText("playing");
+        else if (lives < 3) statusEl.textContent = languageText("missed");
+        else statusEl.textContent = languageText("idle");
+        syncHud();
+        draw();
+      }
+
       function formatScore(val) {
         return String(val).padStart(6, "0");
       }
@@ -536,7 +734,7 @@
         paused = false;
         gameOver = false;
         won = false;
-        statusEl.textContent = "待機中";
+        statusEl.textContent = languageText("idle");
         syncHud();
         createBricks();
         resetBallAndPaddle();
@@ -548,13 +746,13 @@
           resetGame();
           running = true;
           paused = false;
-          statusEl.textContent = "プレイ中";
+          statusEl.textContent = languageText("playing");
           syncHud();
           return;
         }
         running = true;
         paused = false;
-        statusEl.textContent = "プレイ中";
+        statusEl.textContent = languageText("playing");
         syncHud();
       }
 
@@ -563,7 +761,7 @@
         if (!running && !paused) return;
         paused = !paused;
         running = !paused;
-        statusEl.textContent = paused ? "PAUSE中" : "プレイ中";
+        statusEl.textContent = paused ? languageText("paused") : languageText("playing");
         syncHud();
       }
 
@@ -656,21 +854,21 @@
         drawBall();
 
         if (paused) {
-          drawOverlay("PAUSE", "PAUSEボタン または Pキー で再開", null);
+          drawOverlay(languageText("canvasPause"), languageText("pausedOverlay"), null);
         } else if (gameOver) {
           drawOverlay(
-            "GAME OVER",
-            "クリック / スタート / Space で再挑戦",
-            `SCORE: ${formatScore(score)}`
+            languageText("canvasGameOver"),
+            languageText("gameOverOverlay"),
+            `${languageText("canvasScore")} ${formatScore(score)}`
           );
         } else if (won) {
           drawOverlay(
-            "STAGE CLEAR!",
-            "クリック / スタート / Space でもう一度",
-            `SCORE: ${formatScore(score)}`
+            languageText("canvasStageClear"),
+            languageText("clearOverlay"),
+            `${languageText("canvasScore")} ${formatScore(score)}`
           );
         } else if (!running) {
-          drawOverlay("READY!", "スタートボタン または Space で開始", null);
+          drawOverlay(languageText("canvasReady"), languageText("ready"), null);
         }
       }
 
@@ -701,7 +899,7 @@
           won = true;
           running = false;
           paused = false;
-          statusEl.textContent = "クリア！";
+          statusEl.textContent = languageText("cleared");
           syncHud();
         }
       }
@@ -764,11 +962,11 @@
             gameOver = true;
             running = false;
             paused = false;
-            statusEl.textContent = "GAME OVER";
+            statusEl.textContent = languageText("gameOverStatus");
           } else {
             running = false;
             paused = false;
-            statusEl.textContent = "ミス！スタートで再開";
+            statusEl.textContent = languageText("missed");
             resetBallAndPaddle();
           }
           syncHud();
@@ -841,6 +1039,7 @@
       createBricks();
       resetBallAndPaddle();
       draw();
+      setLanguage(currentLanguage);
       requestAnimationFrame(update);
     })();
   </script>
